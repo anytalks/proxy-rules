@@ -1,0 +1,127 @@
+{
+  "surgeDefaults": {
+    "url": "http://cp.cloudflare.com/generate_204",
+    "interval": 2000
+  },
+  "mihomoDefaults": {
+    "url": "http://www.gstatic.com/generate_204",
+    "interval": 300,
+    "timeout": 5000,
+    "expectedStatus": 204,
+    "lazy": true
+  },
+  "groups": [
+    {
+      "name": "代理选择",
+      "type": "select",
+      "fixed": ["自动选择", "DIRECT"],
+      "includeAll": true
+    },
+    {
+      "name": "自动选择",
+      "type": "auto",
+      "surgeType": "smart",
+      "mihomoType": "url-test",
+      "includeRegex": "^(LG-SG-6|ZT-JP-6|ZT-HK-6|ZT-HK-HKCX|ZT-HK-IXTX|ZT-HK-IXALI|BW-US|DV-DE|新加坡LG|美国BWH|德国DV|IPV6-|IXTX-香港ZT$|IXTX2-香港ZT$|IXALI-香港ZT$)",
+      "excludeRegex": "(ZT-HK-JP-|香港ZT-日本ZT)"
+    },
+    {
+      "name": "Telegram",
+      "type": "select",
+      "fixed": ["代理选择", "DIRECT", "REJECT"],
+      "includeAll": true
+    },
+    {
+      "name": "WECHAT",
+      "type": "select",
+      "fixed": ["DIRECT", "代理选择", "REJECT"],
+      "includeAll": true
+    },
+    {
+      "name": "其他地址",
+      "type": "select",
+      "fixed": ["代理选择", "DIRECT", "REJECT"],
+      "includeAll": true
+    },
+    {
+      "name": "广告地址",
+      "type": "select",
+      "fixed": ["REJECT", "DIRECT", "代理选择"],
+      "includeAll": false
+    },
+    {
+      "name": "苹果服务",
+      "type": "select",
+      "fixed": ["DIRECT", "代理选择", "REJECT"],
+      "includeAll": true
+    },
+    {
+      "name": "国内视频",
+      "type": "select",
+      "fixed": ["DIRECT", "代理选择", "REJECT"],
+      "includeAll": true
+    },
+    {
+      "name": "国外视频",
+      "type": "select",
+      "fixed": ["代理选择", "DIRECT", "REJECT"],
+      "includeAll": true
+    },
+    {
+      "name": "EmbyTV",
+      "type": "select",
+      "fixed": ["Emby选择", "代理选择", "DIRECT", "REJECT"],
+      "includeAll": true
+    },
+    {
+      "name": "Emby选择",
+      "type": "auto",
+      "surgeType": "smart",
+      "mihomoType": "url-test",
+      "includeRegex": "^(DG-US|BW-US|DV-DE|美国DV|美国BWH|德国DV)$"
+    },
+    {
+      "name": "Speedtest",
+      "type": "select",
+      "fixed": ["DIRECT", "代理选择", "REJECT"],
+      "includeAll": true
+    },
+    {
+      "name": "Microsoft",
+      "type": "select",
+      "fixed": ["DIRECT", "代理选择", "REJECT"],
+      "includeAll": true
+    },
+    {
+      "name": "Google",
+      "type": "select",
+      "includeRegex": "^(ZT-JP($|-6)|ZT-HK-JP-IX(TX|ALI)|BW-US$|日本ZT$|IPV6-日本ZT$|IX(TX|ALI)-香港ZT-日本ZT$|美国BWH$)",
+      "fixedAfter": ["代理选择", "DIRECT", "REJECT"],
+      "includeAll": false
+    },
+    {
+      "name": "meta",
+      "type": "select",
+      "fixed": ["代理选择", "自动选择", "DIRECT", "REJECT"],
+      "includeAll": true
+    },
+    {
+      "name": "ChatGpt",
+      "type": "select",
+      "fixed": ["代理选择", "DIRECT", "REJECT"],
+      "includeAll": true
+    },
+    {
+      "name": "国内地址",
+      "type": "select",
+      "fixed": ["DIRECT", "代理选择"],
+      "includeAll": true
+    },
+    {
+      "name": "学术",
+      "type": "select",
+      "fixed": ["DIRECT", "代理选择", "REJECT"],
+      "includeAll": true
+    }
+  ]
+}

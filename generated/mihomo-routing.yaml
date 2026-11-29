@@ -1,0 +1,586 @@
+# Auto-generated from config/routing.json — do not edit directly
+rule-providers:
+  self-ads:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-ads.yaml"
+    path: ./ruleset/self-ads.yaml
+    interval: 86400
+    proxy: "代理选择"
+  self-direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-direct.yaml"
+    path: ./ruleset/self-direct.yaml
+    interval: 86400
+    proxy: "代理选择"
+  private-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/private.mrs"
+    path: ./ruleset/private-domain.mrs
+    interval: 86400
+    proxy: "代理选择"
+  lan-ip:
+    type: http
+    behavior: ipcidr
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/ipcidr/lan-ip.yaml"
+    path: ./ruleset/lan-ip.yaml
+    interval: 86400
+    proxy: "代理选择"
+  ads-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/category-ads-all.mrs"
+    path: ./ruleset/ads-domain.mrs
+    interval: 86400
+    proxy: "代理选择"
+  ads-reject:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/ads-reject.yaml"
+    path: ./ruleset/ads-reject.yaml
+    interval: 86400
+    proxy: "代理选择"
+  app-clean:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/app-clean.yaml"
+    path: ./ruleset/app-clean.yaml
+    interval: 86400
+    proxy: "代理选择"
+  github:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/github.yaml"
+    path: ./ruleset/github.yaml
+    interval: 86400
+    proxy: "代理选择"
+  self-other:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-other.yaml"
+    path: ./ruleset/self-other.yaml
+    interval: 86400
+    proxy: "代理选择"
+  self-domestic:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-domestic.yaml"
+    path: ./ruleset/self-domestic.yaml
+    interval: 86400
+    proxy: "代理选择"
+  self-meta:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-meta.yaml"
+    path: ./ruleset/self-meta.yaml
+    interval: 86400
+    proxy: "代理选择"
+  meta-facebook:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/facebook.mrs"
+    path: ./ruleset/meta-facebook.mrs
+    interval: 86400
+    proxy: "代理选择"
+  meta-instagram:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/instagram.mrs"
+    path: ./ruleset/meta-instagram.mrs
+    interval: 86400
+    proxy: "代理选择"
+  meta-whatsapp:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/meta-whatsapp.yaml"
+    path: ./ruleset/meta-whatsapp.yaml
+    interval: 86400
+    proxy: "代理选择"
+  self-google:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-google.yaml"
+    path: ./ruleset/self-google.yaml
+    interval: 86400
+    proxy: "代理选择"
+  google-gemini:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/google-gemini.mrs"
+    path: ./ruleset/google-gemini.mrs
+    interval: 86400
+    proxy: "代理选择"
+  youtube:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/youtube.mrs"
+    path: ./ruleset/youtube.mrs
+    interval: 86400
+    proxy: "代理选择"
+  google-fcm:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/google-fcm.yaml"
+    path: ./ruleset/google-fcm.yaml
+    interval: 86400
+    proxy: "代理选择"
+  google-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/google.mrs"
+    path: ./ruleset/google-domain.mrs
+    interval: 86400
+    proxy: "代理选择"
+  google-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geoip/google.mrs"
+    path: ./ruleset/google-ip.mrs
+    interval: 86400
+    proxy: "代理选择"
+  self-ai:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-ai.yaml"
+    path: ./ruleset/self-ai.yaml
+    interval: 86400
+    proxy: "代理选择"
+  openai:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/openai.mrs"
+    path: ./ruleset/openai.mrs
+    interval: 86400
+    proxy: "代理选择"
+  anthropic:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/anthropic.mrs"
+    path: ./ruleset/anthropic.mrs
+    interval: 86400
+    proxy: "代理选择"
+  xai:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/xai.mrs"
+    path: ./ruleset/xai.mrs
+    interval: 86400
+    proxy: "代理选择"
+  telegram-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/telegram.mrs"
+    path: ./ruleset/telegram-domain.mrs
+    interval: 86400
+    proxy: "代理选择"
+  telegram-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geoip/telegram.mrs"
+    path: ./ruleset/telegram-ip.mrs
+    interval: 86400
+    proxy: "代理选择"
+  self-wechat:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-wechat.yaml"
+    path: ./ruleset/self-wechat.yaml
+    interval: 86400
+    proxy: "代理选择"
+  wechat:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/wechat.yaml"
+    path: ./ruleset/wechat.yaml
+    interval: 86400
+    proxy: "代理选择"
+  self-emby:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-emby.yaml"
+    path: ./ruleset/self-emby.yaml
+    interval: 86400
+    proxy: "代理选择"
+  apple-tv:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/apple-tv.yaml"
+    path: ./ruleset/apple-tv.yaml
+    interval: 86400
+    proxy: "代理选择"
+  self-global-media:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-global-media.yaml"
+    path: ./ruleset/self-global-media.yaml
+    interval: 86400
+    proxy: "代理选择"
+  self-domestic-media:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-domestic-media.yaml"
+    path: ./ruleset/self-domestic-media.yaml
+    interval: 86400
+    proxy: "代理选择"
+  douyin:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/douyin.mrs"
+    path: ./ruleset/douyin.mrs
+    interval: 86400
+    proxy: "代理选择"
+  bilibili:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/bilibili.mrs"
+    path: ./ruleset/bilibili.mrs
+    interval: 86400
+    proxy: "代理选择"
+  china-media:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/china-media.yaml"
+    path: ./ruleset/china-media.yaml
+    interval: 86400
+    proxy: "代理选择"
+  biliintl:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/biliintl.mrs"
+    path: ./ruleset/biliintl.mrs
+    interval: 86400
+    proxy: "代理选择"
+  tiktok:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/tiktok.mrs"
+    path: ./ruleset/tiktok.mrs
+    interval: 86400
+    proxy: "代理选择"
+  netflix-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/netflix.mrs"
+    path: ./ruleset/netflix-domain.mrs
+    interval: 86400
+    proxy: "代理选择"
+  netflix-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geoip/netflix.mrs"
+    path: ./ruleset/netflix-ip.mrs
+    interval: 86400
+    proxy: "代理选择"
+  disney:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/disney.mrs"
+    path: ./ruleset/disney.mrs
+    interval: 86400
+    proxy: "代理选择"
+  bahamut:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/bahamut.mrs"
+    path: ./ruleset/bahamut.mrs
+    interval: 86400
+    proxy: "代理选择"
+  spotify:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/spotify.mrs"
+    path: ./ruleset/spotify.mrs
+    interval: 86400
+    proxy: "代理选择"
+  global-media:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/global-media.yaml"
+    path: ./ruleset/global-media.yaml
+    interval: 86400
+    proxy: "代理选择"
+  self-apple:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-apple.yaml"
+    path: ./ruleset/self-apple.yaml
+    interval: 86400
+    proxy: "代理选择"
+  apple:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/apple.mrs"
+    path: ./ruleset/apple.mrs
+    interval: 86400
+    proxy: "代理选择"
+  icloud:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/icloud.mrs"
+    path: ./ruleset/icloud.mrs
+    interval: 86400
+    proxy: "代理选择"
+  microsoft:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/microsoft.yaml"
+    path: ./ruleset/microsoft.yaml
+    interval: 86400
+    proxy: "代理选择"
+  onedrive:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/onedrive.mrs"
+    path: ./ruleset/onedrive.mrs
+    interval: 86400
+    proxy: "代理选择"
+  speedtest:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/speedtest.yaml"
+    path: ./ruleset/speedtest.yaml
+    interval: 86400
+    proxy: "代理选择"
+  self-scholar:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-scholar.yaml"
+    path: ./ruleset/self-scholar.yaml
+    interval: 86400
+    proxy: "代理选择"
+  scholar:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/scholar.yaml"
+    path: ./ruleset/scholar.yaml
+    interval: 86400
+    proxy: "代理选择"
+  netease-music:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/netease-music.yaml"
+    path: ./ruleset/netease-music.yaml
+    interval: 86400
+    proxy: "代理选择"
+  steam:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/steam.mrs"
+    path: ./ruleset/steam.mrs
+    interval: 86400
+    proxy: "代理选择"
+  playstation:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/playstation.mrs"
+    path: ./ruleset/playstation.mrs
+    interval: 86400
+    proxy: "代理选择"
+  epicgames:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/epicgames.mrs"
+    path: ./ruleset/epicgames.mrs
+    interval: 86400
+    proxy: "代理选择"
+  xbox:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/xbox.mrs"
+    path: ./ruleset/xbox.mrs
+    interval: 86400
+    proxy: "代理选择"
+  nintendo:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/nintendo.mrs"
+    path: ./ruleset/nintendo.mrs
+    interval: 86400
+    proxy: "代理选择"
+  paypal:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/paypal.mrs"
+    path: ./ruleset/paypal.mrs
+    interval: 86400
+    proxy: "代理选择"
+  self-proxy:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/custom/self-proxy.yaml"
+    path: ./ruleset/self-proxy.yaml
+    interval: 86400
+    proxy: "代理选择"
+  special:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/special.yaml"
+    path: ./ruleset/special.yaml
+    interval: 86400
+    proxy: "代理选择"
+  proxy:
+    type: http
+    behavior: domain
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/domain/proxy.yaml"
+    path: ./ruleset/proxy.yaml
+    interval: 86400
+    proxy: "代理选择"
+  applications:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/classical/applications.yaml"
+    path: ./ruleset/applications.yaml
+    interval: 86400
+    proxy: "代理选择"
+  cn-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geosite/cn.mrs"
+    path: ./ruleset/cn-domain.mrs
+    interval: 86400
+    proxy: "代理选择"
+  cn-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://raw.githubusercontent.com/anytalks/proxy-rules/main/rules/mihomo/geoip/cn.mrs"
+    path: ./ruleset/cn-ip.mrs
+    interval: 86400
+    proxy: "代理选择"
+rules:
+  - DOMAIN-SUFFIX,anytalks.top,DIRECT
+  - DOMAIN-SUFFIX,anytalks.net,DIRECT
+  - DOMAIN-SUFFIX,zstaticcdn.com,DIRECT
+  - DOMAIN-KEYWORD,anytalks,DIRECT
+  - IP-CIDR,110.42.99.35/32,DIRECT,no-resolve
+  - IP-CIDR,113.207.49.205/32,DIRECT,no-resolve
+  - RULE-SET,self-ads,广告地址,no-resolve
+  - RULE-SET,self-direct,DIRECT,no-resolve
+  - RULE-SET,private-domain,DIRECT
+  - RULE-SET,lan-ip,DIRECT,no-resolve
+  - RULE-SET,ads-domain,广告地址
+  - RULE-SET,ads-reject,广告地址,no-resolve
+  - RULE-SET,app-clean,广告地址,no-resolve
+  - RULE-SET,github,其他地址
+  - RULE-SET,self-other,其他地址
+  - RULE-SET,self-domestic,国内地址,no-resolve
+  - RULE-SET,self-meta,meta,no-resolve
+  - RULE-SET,meta-facebook,meta
+  - RULE-SET,meta-instagram,meta
+  - RULE-SET,meta-whatsapp,meta,no-resolve
+  - RULE-SET,self-google,Google
+  - RULE-SET,google-gemini,Google
+  - RULE-SET,youtube,Google
+  - RULE-SET,google-fcm,Google,no-resolve
+  - RULE-SET,google-domain,Google
+  - RULE-SET,google-ip,Google,no-resolve
+  - RULE-SET,self-ai,ChatGpt
+  - RULE-SET,openai,ChatGpt
+  - RULE-SET,anthropic,ChatGpt
+  - RULE-SET,xai,ChatGpt
+  - RULE-SET,telegram-domain,Telegram
+  - RULE-SET,telegram-ip,Telegram,no-resolve
+  - RULE-SET,self-wechat,WECHAT,no-resolve
+  - RULE-SET,wechat,WECHAT,no-resolve
+  - RULE-SET,self-emby,EmbyTV
+  - RULE-SET,apple-tv,EmbyTV
+  - RULE-SET,self-global-media,国外视频
+  - RULE-SET,self-domestic-media,国内视频
+  - RULE-SET,douyin,国内视频
+  - RULE-SET,bilibili,国内视频
+  - RULE-SET,china-media,国内视频
+  - RULE-SET,biliintl,国外视频
+  - RULE-SET,tiktok,国外视频
+  - RULE-SET,netflix-domain,国外视频
+  - RULE-SET,netflix-ip,国外视频,no-resolve
+  - RULE-SET,disney,国外视频
+  - RULE-SET,bahamut,国外视频
+  - RULE-SET,spotify,国外视频
+  - RULE-SET,global-media,国外视频
+  - RULE-SET,self-apple,苹果服务
+  - RULE-SET,apple,苹果服务
+  - RULE-SET,icloud,苹果服务
+  - RULE-SET,microsoft,Microsoft
+  - RULE-SET,onedrive,Microsoft
+  - RULE-SET,speedtest,Speedtest
+  - RULE-SET,self-scholar,学术,no-resolve
+  - RULE-SET,scholar,学术
+  - RULE-SET,netease-music,国内地址
+  - RULE-SET,steam,其他地址
+  - RULE-SET,playstation,其他地址
+  - RULE-SET,epicgames,其他地址
+  - RULE-SET,xbox,其他地址
+  - RULE-SET,nintendo,其他地址
+  - RULE-SET,paypal,代理选择
+  - RULE-SET,self-proxy,代理选择,no-resolve
+  - RULE-SET,special,DIRECT,no-resolve
+  - RULE-SET,proxy,其他地址
+  - RULE-SET,applications,国内地址
+  - RULE-SET,cn-domain,国内地址
+  - RULE-SET,cn-ip,国内地址,no-resolve
+  - MATCH,其他地址

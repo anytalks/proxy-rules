@@ -1,0 +1,7 @@
+# Auto-synced from https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/GitHub.yaml
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,github.io
+DOMAIN-SUFFIX,githubapp.com
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-KEYWORD,github

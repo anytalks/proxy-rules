@@ -1,0 +1,486 @@
+{
+  "repo": "anytalks/proxy-rules",
+  "branch": "main",
+  "updateInterval": 86400,
+  "mihomoProviderProxy": "代理选择",
+  "bootstrapRules": [
+    "DOMAIN-SUFFIX,anytalks.top,DIRECT",
+    "DOMAIN-SUFFIX,anytalks.net,DIRECT",
+    "DOMAIN-SUFFIX,zstaticcdn.com,DIRECT",
+    "DOMAIN-KEYWORD,anytalks,DIRECT",
+    "IP-CIDR,110.42.99.35/32,DIRECT,no-resolve",
+    "IP-CIDR,113.207.49.205/32,DIRECT,no-resolve"
+  ],
+  "rulesets": [
+    {
+      "id": "self-ads",
+      "kind": "custom",
+      "policy": "广告地址",
+      "noResolve": true
+    },
+    {
+      "id": "surge-url-reject",
+      "kind": "surge_only",
+      "sourceFile": "custom/surge-url-reject.list",
+      "policy": "广告地址",
+      "noResolve": true
+    },
+    {
+      "id": "self-direct",
+      "kind": "custom",
+      "policy": "DIRECT",
+      "noResolve": true
+    },
+    {
+      "id": "private-domain",
+      "kind": "geosite",
+      "metaName": "private",
+      "policy": "DIRECT",
+      "noResolve": false
+    },
+    {
+      "id": "lan-ip",
+      "kind": "ipcidr",
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt",
+      "policy": "DIRECT",
+      "noResolve": true
+    },
+    {
+      "id": "ads-domain",
+      "kind": "geosite",
+      "metaName": "category-ads-all",
+      "policy": "广告地址",
+      "noResolve": false
+    },
+    {
+      "id": "ads-reject",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Reject.list",
+      "policy": "广告地址",
+      "noResolve": true
+    },
+    {
+      "id": "app-clean",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/BanProgramAD.yaml",
+      "policy": "广告地址",
+      "noResolve": true
+    },
+    {
+      "id": "github",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/GitHub.yaml",
+      "policy": "其他地址",
+      "noResolve": false
+    },
+    {
+      "id": "self-other",
+      "kind": "custom",
+      "policy": "其他地址",
+      "noResolve": false
+    },
+    {
+      "id": "self-domestic",
+      "kind": "custom",
+      "policy": "国内地址",
+      "noResolve": true
+    },
+    {
+      "id": "self-meta",
+      "kind": "custom",
+      "policy": "meta",
+      "noResolve": true
+    },
+    {
+      "id": "meta-facebook",
+      "kind": "geosite",
+      "metaName": "facebook",
+      "policy": "meta",
+      "noResolve": false
+    },
+    {
+      "id": "meta-instagram",
+      "kind": "geosite",
+      "metaName": "instagram",
+      "policy": "meta",
+      "noResolve": false
+    },
+    {
+      "id": "meta-whatsapp",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Surge/WhatsApp.list",
+      "policy": "meta",
+      "noResolve": true
+    },
+    {
+      "id": "self-google",
+      "kind": "custom",
+      "policy": "Google",
+      "noResolve": false
+    },
+    {
+      "id": "google-gemini",
+      "kind": "geosite",
+      "metaName": "google-gemini",
+      "policy": "Google",
+      "noResolve": false
+    },
+    {
+      "id": "youtube",
+      "kind": "geosite",
+      "metaName": "youtube",
+      "policy": "Google",
+      "noResolve": false
+    },
+    {
+      "id": "youtube-music",
+      "kind": "surge_only",
+      "url": "https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/YouTube%20Music.list",
+      "policy": "Google",
+      "noResolve": true
+    },
+    {
+      "id": "google-fcm",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Google%20FCM.yaml",
+      "policy": "Google",
+      "noResolve": true
+    },
+    {
+      "id": "google-domain",
+      "kind": "geosite",
+      "metaName": "google",
+      "policy": "Google",
+      "noResolve": false
+    },
+    {
+      "id": "google-ip",
+      "kind": "geoip",
+      "metaName": "google",
+      "policy": "Google",
+      "noResolve": true
+    },
+    {
+      "id": "self-ai",
+      "kind": "custom",
+      "policy": "ChatGpt",
+      "noResolve": false
+    },
+    {
+      "id": "openai",
+      "kind": "geosite",
+      "metaName": "openai",
+      "policy": "ChatGpt",
+      "noResolve": false
+    },
+    {
+      "id": "anthropic",
+      "kind": "geosite",
+      "metaName": "anthropic",
+      "policy": "ChatGpt",
+      "noResolve": false
+    },
+    {
+      "id": "xai",
+      "kind": "geosite",
+      "metaName": "xai",
+      "policy": "ChatGpt",
+      "noResolve": false
+    },
+    {
+      "id": "telegram-domain",
+      "kind": "geosite",
+      "metaName": "telegram",
+      "policy": "Telegram",
+      "noResolve": false
+    },
+    {
+      "id": "telegram-ip",
+      "kind": "geoip",
+      "metaName": "telegram",
+      "policy": "Telegram",
+      "noResolve": true
+    },
+    {
+      "id": "self-wechat",
+      "kind": "custom",
+      "policy": "WECHAT",
+      "noResolve": true
+    },
+    {
+      "id": "wechat",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/WeChat.yaml",
+      "policy": "WECHAT",
+      "noResolve": true
+    },
+    {
+      "id": "self-emby",
+      "kind": "custom",
+      "policy": "EmbyTV",
+      "noResolve": false
+    },
+    {
+      "id": "apple-tv",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Media/Apple%20TV.list",
+      "policy": "EmbyTV",
+      "noResolve": false
+    },
+    {
+      "id": "self-global-media",
+      "kind": "custom",
+      "policy": "国外视频",
+      "noResolve": false
+    },
+    {
+      "id": "self-domestic-media",
+      "kind": "custom",
+      "policy": "国内视频",
+      "noResolve": false
+    },
+    {
+      "id": "douyin",
+      "kind": "geosite",
+      "metaName": "douyin",
+      "policy": "国内视频",
+      "noResolve": false
+    },
+    {
+      "id": "bilibili",
+      "kind": "geosite",
+      "metaName": "bilibili",
+      "policy": "国内视频",
+      "noResolve": false
+    },
+    {
+      "id": "china-media",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/ChinaMedia.yaml",
+      "policy": "国内视频",
+      "noResolve": false
+    },
+    {
+      "id": "biliintl",
+      "kind": "geosite",
+      "metaName": "biliintl",
+      "policy": "国外视频",
+      "noResolve": false
+    },
+    {
+      "id": "tiktok",
+      "kind": "geosite",
+      "metaName": "tiktok",
+      "policy": "国外视频",
+      "noResolve": false
+    },
+    {
+      "id": "netflix-domain",
+      "kind": "geosite",
+      "metaName": "netflix",
+      "policy": "国外视频",
+      "noResolve": false
+    },
+    {
+      "id": "netflix-ip",
+      "kind": "geoip",
+      "metaName": "netflix",
+      "policy": "国外视频",
+      "noResolve": true
+    },
+    {
+      "id": "disney",
+      "kind": "geosite",
+      "metaName": "disney",
+      "policy": "国外视频",
+      "noResolve": false
+    },
+    {
+      "id": "bahamut",
+      "kind": "geosite",
+      "metaName": "bahamut",
+      "policy": "国外视频",
+      "noResolve": false
+    },
+    {
+      "id": "spotify",
+      "kind": "geosite",
+      "metaName": "spotify",
+      "policy": "国外视频",
+      "noResolve": false
+    },
+    {
+      "id": "global-media",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/GlobalMedia.yaml",
+      "policy": "国外视频",
+      "noResolve": false,
+      "stripRules": [
+        "DOMAIN-KEYWORD,anthropic",
+        "DOMAIN-KEYWORD,claude",
+        "DOMAIN-KEYWORD,youtube",
+        "IP-CIDR,172.110.32.0/21",
+        "IP-CIDR,216.73.80.0/20",
+        "IP-CIDR6,2620:120:e000::/40"
+      ]
+    },
+    {
+      "id": "self-apple",
+      "kind": "custom",
+      "policy": "苹果服务",
+      "noResolve": false
+    },
+    {
+      "id": "apple",
+      "kind": "geosite",
+      "metaName": "apple",
+      "policy": "苹果服务",
+      "noResolve": false
+    },
+    {
+      "id": "icloud",
+      "kind": "geosite",
+      "metaName": "icloud",
+      "policy": "苹果服务",
+      "noResolve": false
+    },
+    {
+      "id": "microsoft",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/Microsoft.yaml",
+      "policy": "Microsoft",
+      "noResolve": false
+    },
+    {
+      "id": "onedrive",
+      "kind": "geosite",
+      "metaName": "onedrive",
+      "policy": "Microsoft",
+      "noResolve": false
+    },
+    {
+      "id": "speedtest",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/Speedtest.yaml",
+      "policy": "Speedtest",
+      "noResolve": false
+    },
+    {
+      "id": "self-scholar",
+      "kind": "custom",
+      "policy": "学术",
+      "noResolve": true
+    },
+    {
+      "id": "scholar",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Scholar.yaml",
+      "policy": "学术",
+      "noResolve": false,
+      "stripRules": [
+        "DOMAIN,scholar.google.com"
+      ]
+    },
+    {
+      "id": "netease-music",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/NetEaseMusic.yaml",
+      "policy": "国内地址",
+      "noResolve": false
+    },
+    {
+      "id": "steam",
+      "kind": "geosite",
+      "metaName": "steam",
+      "policy": "其他地址",
+      "noResolve": false
+    },
+    {
+      "id": "playstation",
+      "kind": "geosite",
+      "metaName": "playstation",
+      "policy": "其他地址",
+      "noResolve": false
+    },
+    {
+      "id": "epicgames",
+      "kind": "geosite",
+      "metaName": "epicgames",
+      "policy": "其他地址",
+      "noResolve": false
+    },
+    {
+      "id": "xbox",
+      "kind": "geosite",
+      "metaName": "xbox",
+      "policy": "其他地址",
+      "noResolve": false
+    },
+    {
+      "id": "nintendo",
+      "kind": "geosite",
+      "metaName": "nintendo",
+      "policy": "其他地址",
+      "noResolve": false
+    },
+    {
+      "id": "paypal",
+      "kind": "geosite",
+      "metaName": "paypal",
+      "policy": "代理选择",
+      "noResolve": false
+    },
+    {
+      "id": "self-proxy",
+      "kind": "custom",
+      "policy": "代理选择",
+      "noResolve": true
+    },
+    {
+      "id": "special",
+      "kind": "classical",
+      "url": "https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/Special.list",
+      "policy": "DIRECT",
+      "noResolve": true
+    },
+    {
+      "id": "proxy",
+      "kind": "domain",
+      "url": "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/PROXY.yaml",
+      "policy": "其他地址",
+      "noResolve": false,
+      "stripDomainKeywords": [
+        "google",
+        "youtube",
+        "gmail",
+        "blogspot",
+        "1e100",
+        "gstatic"
+      ]
+    },
+    {
+      "id": "applications",
+      "kind": "mihomo_only",
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/applications.txt",
+      "policy": "国内地址",
+      "noResolve": false
+    },
+    {
+      "id": "cn-domain",
+      "kind": "geosite",
+      "metaName": "cn",
+      "policy": "国内地址",
+      "noResolve": false
+    },
+    {
+      "id": "cn-ip",
+      "kind": "geoip",
+      "metaName": "cn",
+      "policy": "国内地址",
+      "noResolve": true,
+      "surgeNativeGeoip": true
+    }
+  ],
+  "surgeFallback": "FINAL,其他地址,dns-failed",
+  "mihomoFallback": "MATCH,其他地址"
+}
