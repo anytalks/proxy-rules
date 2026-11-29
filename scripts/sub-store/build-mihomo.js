@@ -5,11 +5,13 @@
  *   $files[2]: generated/mihomo-routing.yaml
  *
  * Arguments (via script URL hash):
- *   collection - Sub-Store collection name holding Clash/Mihomo nodes (default: Clash-Nodes)
+ *   collection      - Sub-Store collection name holding Clash/Mihomo nodes (default: Clash-Nodes)
+ *   groupsOverride  - Sub-Store local file name holding group node overrides JSON (default: groups-override)
  */
 async function operator(input, targetPlatform, context) {
   const args = typeof $arguments !== 'undefined' && $arguments ? $arguments : {};
   const collectionName = args.collection || 'Clash-Nodes';
+  const groupsOverrideFile = args.groupsOverride || 'groups-override';
 
   const files = Array.isArray(input?.$files) ? input.$files : [];
   if (files.length < 3) {
@@ -52,7 +54,78 @@ async function operator(input, targetPlatform, context) {
     lazy: true,
   };
 
+  let groupOverrides = {};
+  if (groupsOverrideFile) {
+    try {
+      const rawOv = await produceArtifact({
+        type: 'file',
+        name: groupsOverrideFile,
+      });
+      if (rawOv && String(rawOv).trim()) {
+        const parsedOv = JSON.parse(String(rawOv));
+        groupOverrides = parsedOv?.groups || parsedOv || {};
+      }
+    } catch (err) {
+      console.log(`[build-mihomo] Skipping groupsOverride "${groupsOverrideFile}": ${err?.message || err}`);
+    }
+  }
+
   const proxyGroups = (groupSpec.groups || []).map((g) => {
+    const ov = groupOverrides[g.name];
+    if (ov && ov.mode) {
+      if (ov.mode === 'all') {
+        if (g.type === 'auto') {
+          return {
+            name: g.name,
+            type: g.mihomoType || 'url-test',
+            proxies: allProxyNames,
+            url: md.url,
+            interval: md.interval,
+            timeout: md.timeout,
+            'expected-status': md.expectedStatus,
+            lazy: md.lazy,
+          };
+        }
+        const members = dedupe([...(g.fixed || []), ...allProxyNames, ...(g.fixedAfter || [])]);
+        return {
+          name: g.name,
+          type: 'select',
+          proxies: members.length > 0 ? members : ['DIRECT'],
+        };
+      }
+      if (ov.mode === 'fixed-only' && g.type === 'select') {
+        const members = dedupe([...(g.fixed || []), ...(g.fixedAfter || [])]);
+        return {
+          name: g.name,
+          type: 'select',
+          proxies: members.length > 0 ? members : ['DIRECT'],
+        };
+      }
+      if (ov.mode === 'custom') {
+        const picked = (Array.isArray(ov.clashNodes) ? ov.clashNodes : []).filter((n) =>
+          allProxyNames.includes(n),
+        );
+        if (g.type === 'auto') {
+          return {
+            name: g.name,
+            type: g.mihomoType || 'url-test',
+            proxies: picked.length > 0 ? picked : allProxyNames,
+            url: md.url,
+            interval: md.interval,
+            timeout: md.timeout,
+            'expected-status': md.expectedStatus,
+            lazy: md.lazy,
+          };
+        }
+        const members = dedupe([...(g.fixed || []), ...picked, ...(g.fixedAfter || [])]);
+        return {
+          name: g.name,
+          type: 'select',
+          proxies: members.length > 0 ? members : ['DIRECT'],
+        };
+      }
+    }
+
     if (g.type === 'auto') {
       const matched = filterNames(allProxyNames, g.includeRegex, g.excludeRegex);
       return {

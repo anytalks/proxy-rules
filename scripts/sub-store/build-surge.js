@@ -5,14 +5,16 @@
  *   $files[2]: generated/surge-rules.conf
  *
  * Arguments (via script URL hash):
- *   collection   - Sub-Store collection name holding Surge nodes (default: Surge-Nodes)
- *   privateFile  - Sub-Store local file name holding private secrets JSON (default: surge-private)
- *   managed      - Set to "0" to disable #!MANAGED-CONFIG header (default: enabled)
+ *   collection      - Sub-Store collection name holding Surge nodes (default: Surge-Nodes)
+ *   privateFile     - Sub-Store local file name holding private secrets JSON (default: surge-private)
+ *   groupsOverride  - Sub-Store local file name holding group node overrides JSON (default: groups-override)
+ *   managed         - Set to "0" to disable #!MANAGED-CONFIG header (default: enabled)
  */
 async function operator(input, targetPlatform, context) {
   const args = typeof $arguments !== 'undefined' && $arguments ? $arguments : {};
   const collectionName = args.collection || 'Surge-Nodes';
   const privateFile = args.privateFile || 'surge-private';
+  const groupsOverrideFile = args.groupsOverride || 'groups-override';
 
   const files = Array.isArray(input?.$files) ? input.$files : [];
   if (files.length < 3) {
@@ -83,7 +85,51 @@ async function operator(input, targetPlatform, context) {
     interval: 2000,
   };
 
+  let groupOverrides = {};
+  if (groupsOverrideFile) {
+    try {
+      const rawOv = await produceArtifact({
+        type: 'file',
+        name: groupsOverrideFile,
+      });
+      if (rawOv && String(rawOv).trim()) {
+        const parsedOv = JSON.parse(String(rawOv));
+        groupOverrides = parsedOv?.groups || parsedOv || {};
+      }
+    } catch (err) {
+      console.log(`[build-surge] Skipping groupsOverride "${groupsOverrideFile}": ${err?.message || err}`);
+    }
+  }
+
   const groupLines = (groupSpec.groups || []).map((g) => {
+    const ov = groupOverrides[g.name];
+    if (ov && ov.mode) {
+      if (ov.mode === 'all') {
+        if (g.type === 'auto') {
+          const stype = g.surgeType || 'smart';
+          return `${g.name} = ${stype}, ${allProxyNames.join(', ')}, url=${surgeDefaults.url}, interval=${surgeDefaults.interval}, no-alert=0, hidden=0, include-all-proxies=0`;
+        }
+        const members = dedupe([...(g.fixed || []), ...(g.fixedAfter || [])]);
+        return `${g.name} = select, ${(members.length > 0 ? members : ['DIRECT']).join(', ')}, no-alert=0, hidden=0, include-all-proxies=1`;
+      }
+      if (ov.mode === 'fixed-only' && g.type === 'select') {
+        const members = dedupe([...(g.fixed || []), ...(g.fixedAfter || [])]);
+        return `${g.name} = select, ${(members.length > 0 ? members : ['DIRECT']).join(', ')}, no-alert=0, hidden=0, include-all-proxies=0`;
+      }
+      if (ov.mode === 'custom') {
+        const picked = (Array.isArray(ov.surgeNodes) ? ov.surgeNodes : []).filter((n) =>
+          allProxyNames.includes(n),
+        );
+        if (g.type === 'auto') {
+          const members = picked.length > 0 ? picked : allProxyNames;
+          const stype = g.surgeType || 'smart';
+          return `${g.name} = ${stype}, ${members.join(', ')}, url=${surgeDefaults.url}, interval=${surgeDefaults.interval}, no-alert=0, hidden=0, include-all-proxies=0`;
+        }
+        const members = dedupe([...(g.fixed || []), ...picked, ...(g.fixedAfter || [])]);
+        return `${g.name} = select, ${(members.length > 0 ? members : ['DIRECT']).join(', ')}, no-alert=0, hidden=0, include-all-proxies=0`;
+      }
+    }
+
     if (g.type === 'auto') {
       const matched = filterNames(allProxyNames, g.includeRegex, g.excludeRegex);
       const members = matched.length > 0 ? matched : allProxyNames;
