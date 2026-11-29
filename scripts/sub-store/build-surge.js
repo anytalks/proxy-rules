@@ -23,37 +23,28 @@ async function operator(input, targetPlatform, context) {
   const groupSpec = JSON.parse(files[1]);
   const rulesText = String(files[2] || '').trim();
 
-  // Fetch Surge nodes from Sub-Store collection
-  const [internalProxies, rawProxyText] = await Promise.all([
-    produceArtifact({
-      type: 'collection',
-      name: collectionName,
-      platform: 'Surge',
-      produceType: 'internal',
-    }),
-    produceArtifact({
-      type: 'collection',
-      name: collectionName,
-      platform: 'Surge',
-      produceType: 'text',
-    }),
-  ]);
+  // Surge producer returns newline-separated "Name=type,..." lines directly
+  const rawProxyText = await produceArtifact({
+    type: 'collection',
+    name: collectionName,
+    platform: 'Surge',
+  });
 
-  const proxyList = Array.isArray(internalProxies) ? internalProxies : [];
-  const allProxyNames = proxyList.map((p) => p.name).filter(Boolean);
+  const cleanedProxyArr = String(rawProxyText || '')
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((t) => t && t !== '[Proxy]' && !t.startsWith('#!') && t.includes('='));
+
+  const allProxyNames = cleanedProxyArr
+    .map((line) => line.split('=')[0].trim())
+    .filter(Boolean);
+
   if (allProxyNames.length === 0) {
     throw new Error(`Collection "${collectionName}" returned 0 Surge proxies`);
   }
 
-  // Strip any leading [Proxy] header if Sub-Store includes it
-  const cleanedProxyLines = String(rawProxyText || '')
-    .replace(/\r\n/g, '\n')
-    .split('\n')
-    .filter((line) => {
-      const t = line.trim();
-      return t && t !== '[Proxy]' && !t.startsWith('#!');
-    })
-    .join('\n');
+  const cleanedProxyLines = cleanedProxyArr.join('\n');
 
   // Optional local-only Surge secrets (external-controller-access, ca-passphrase, ca-p12)
   let priv = {};
