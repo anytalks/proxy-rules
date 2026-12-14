@@ -77,7 +77,7 @@
       "id": "self-other",
       "kind": "custom",
       "policy": "其他地址",
-      "noResolve": false
+      "noResolve": true
     },
     {
       "id": "self-domestic",

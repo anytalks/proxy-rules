@@ -256,6 +256,19 @@ DOMAIN-SUFFIX,ghcr.io,其他地址
 DOMAIN-SUFFIX,gh.io,其他地址
 DOMAIN-SUFFIX,github.ai,其他地址
 DOMAIN-SUFFIX,ghe.com,其他地址
+# Apple Push Notification service (APNs only -> 其他地址)
+DOMAIN-SUFFIX,push.apple.com,其他地址
+DOMAIN-SUFFIX,push-apple.com.akadns.net,其他地址
+DOMAIN-SUFFIX,courier-push-apple.com.akadns.net,其他地址
+IP-CIDR,17.249.0.0/16,其他地址,no-resolve
+IP-CIDR,17.252.0.0/16,其他地址,no-resolve
+IP-CIDR,17.57.144.0/22,其他地址,no-resolve
+IP-CIDR,17.188.128.0/18,其他地址,no-resolve
+IP-CIDR,17.188.20.0/23,其他地址,no-resolve
+IP-CIDR6,2620:149:a44::/48,其他地址,no-resolve
+IP-CIDR6,2403:300:a42::/48,其他地址,no-resolve
+IP-CIDR6,2403:300:a51::/48,其他地址,no-resolve
+IP-CIDR6,2a01:b740:a42::/48,其他地址,no-resolve
 
 # > Proxy Override (代理选择 -> self-proxy)
 DOMAIN-SUFFIX,idc.wiki,代理选择
