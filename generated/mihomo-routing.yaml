@@ -527,7 +527,7 @@ rules:
   - RULE-SET,ads-reject,广告地址,no-resolve
   - RULE-SET,app-clean,广告地址,no-resolve
   - RULE-SET,github,其他地址
-  - RULE-SET,self-other,其他地址
+  - RULE-SET,self-other,其他地址,no-resolve
   - RULE-SET,self-domestic,国内地址,no-resolve
   - RULE-SET,self-meta,meta,no-resolve
   - RULE-SET,meta-facebook,meta
