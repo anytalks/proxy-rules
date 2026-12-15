@@ -13,6 +13,8 @@ async function operator(input, targetPlatform, context) {
   const collectionName = args.collection || 'Clash-Nodes';
   const groupsOverrideFile = args.groupsOverride || 'groups-override';
 
+  const VALID_SURGE_TYPES = new Set(['select', 'smart', 'url-test', 'fallback', 'load-balance']);
+
   const files = Array.isArray(input?.$files) ? input.$files : [];
   if (files.length < 3) {
     throw new Error(`build-mihomo.js requires 3 input files, got ${files.length}`);
@@ -44,7 +46,7 @@ async function operator(input, targetPlatform, context) {
     return names.filter((n) => (!inc || inc.test(n)) && (!exc || !exc.test(n)));
   };
 
-  const dedupe = (arr) => [...new Set(arr.filter(Boolean))];
+  const dedupe = (arr) => [...new Set((arr || []).filter(Boolean))];
 
   const md = groupSpec.mihomoDefaults || {
     url: 'http://www.gstatic.com/generate_204',
@@ -70,98 +72,91 @@ async function operator(input, targetPlatform, context) {
     }
   }
 
+  const resolveFixedMembers = (g, effectiveSurgeType, ov) => {
+    if (effectiveSurgeType === 'smart') {
+      return { before: [], after: [] };
+    }
+    const defaultFixed = Array.isArray(g.fixed) ? g.fixed : [];
+    const defaultFixedAfter = Array.isArray(g.fixedAfter) ? g.fixedAfter : [];
+    const defaultAll = dedupe([...defaultFixed, ...defaultFixedAfter]);
+    const defaultDirect = defaultAll.includes('DIRECT');
+    const defaultReject = defaultAll.includes('REJECT');
+    const defaultSub = defaultAll.some((x) => x !== 'DIRECT' && x !== 'REJECT');
+
+    const incDirect = typeof ov?.includeDirect === 'boolean' ? ov.includeDirect : defaultDirect;
+    const incReject = typeof ov?.includeReject === 'boolean' ? ov.includeReject : defaultReject;
+    const incSub = typeof ov?.includeSubGroups === 'boolean' ? ov.includeSubGroups : defaultSub;
+
+    const keepItem = (item) => {
+      if (item === 'DIRECT') return incDirect;
+      if (item === 'REJECT') return incReject;
+      return incSub;
+    };
+    const before = defaultFixed.filter(keepItem);
+    const after = defaultFixedAfter.filter(keepItem);
+    if (incDirect && !defaultAll.includes('DIRECT')) after.push('DIRECT');
+    if (incReject && !defaultAll.includes('REJECT')) after.push('REJECT');
+    return { before, after };
+  };
+
   const proxyGroups = (groupSpec.groups || []).map((g) => {
-    const ov = groupOverrides[g.name];
-    if (ov && ov.mode) {
-      if (ov.mode === 'all') {
-        if (g.type === 'auto') {
-          return {
-            name: g.name,
-            type: g.mihomoType || 'url-test',
-            proxies: allProxyNames,
-            url: md.url,
-            interval: md.interval,
-            timeout: md.timeout,
-            'expected-status': md.expectedStatus,
-            lazy: md.lazy,
-          };
-        }
-        const members = dedupe([...(g.fixed || []), ...allProxyNames, ...(g.fixedAfter || [])]);
-        return {
-          name: g.name,
-          type: 'select',
-          proxies: members.length > 0 ? members : ['DIRECT'],
-        };
-      }
-      if (ov.mode === 'fixed-only' && g.type === 'select') {
-        const members = dedupe([...(g.fixed || []), ...(g.fixedAfter || [])]);
-        return {
-          name: g.name,
-          type: 'select',
-          proxies: members.length > 0 ? members : ['DIRECT'],
-        };
-      }
-      if (ov.mode === 'custom') {
+    const ov = groupOverrides[g.name] || null;
+    const defaultSurgeType = g.surgeType || (g.type === 'auto' ? 'smart' : 'select');
+    const effectiveSurgeType =
+      ov && VALID_SURGE_TYPES.has(ov.surgeType) ? ov.surgeType : defaultSurgeType;
+    const isSmart = effectiveSurgeType === 'smart';
+    const effectiveMihomoType = effectiveSurgeType === 'smart' ? 'url-test' : effectiveSurgeType;
+
+    const defaultMode = g.includeRegex
+      ? 'custom'
+      : g.type === 'auto' || g.includeAll
+        ? 'all'
+        : 'fixed-only';
+    let effectiveMode =
+      ov && ['all', 'custom', 'fixed-only'].includes(ov.mode) ? ov.mode : defaultMode;
+    if (isSmart && effectiveMode === 'fixed-only') {
+      effectiveMode = 'all';
+    }
+
+    const { before, after } = resolveFixedMembers(g, effectiveSurgeType, ov);
+
+    let nodes = [];
+    if (effectiveMode === 'all') {
+      nodes = allProxyNames;
+    } else if (effectiveMode === 'custom') {
+      if (ov && ov.mode === 'custom') {
         const picked = (Array.isArray(ov.clashNodes) ? ov.clashNodes : []).filter((n) =>
           allProxyNames.includes(n),
         );
-        if (g.type === 'auto') {
-          return {
-            name: g.name,
-            type: g.mihomoType || 'url-test',
-            proxies: picked.length > 0 ? picked : allProxyNames,
-            url: md.url,
-            interval: md.interval,
-            timeout: md.timeout,
-            'expected-status': md.expectedStatus,
-            lazy: md.lazy,
-          };
-        }
-        const members = dedupe([...(g.fixed || []), ...picked, ...(g.fixedAfter || [])]);
-        return {
-          name: g.name,
-          type: 'select',
-          proxies: members.length > 0 ? members : ['DIRECT'],
-        };
+        nodes = isSmart && picked.length === 0 ? allProxyNames : picked;
+      } else if (g.includeRegex) {
+        const matched = filterNames(allProxyNames, g.includeRegex, g.excludeRegex);
+        nodes = matched.length > 0 ? matched : allProxyNames;
+      } else {
+        nodes = allProxyNames;
       }
     }
 
-    if (g.type === 'auto') {
-      const matched = filterNames(allProxyNames, g.includeRegex, g.excludeRegex);
+    const members = isSmart ? nodes : dedupe([...before, ...nodes, ...after]);
+    const finalProxies = members.length > 0 ? members : ['DIRECT'];
+
+    if (effectiveMihomoType === 'select') {
       return {
         name: g.name,
-        type: g.mihomoType || 'url-test',
-        proxies: matched.length > 0 ? matched : allProxyNames,
-        url: md.url,
-        interval: md.interval,
-        timeout: md.timeout,
-        'expected-status': md.expectedStatus,
-        lazy: md.lazy,
+        type: 'select',
+        proxies: finalProxies,
       };
-    }
-
-    let members;
-    if (g.includeRegex) {
-      const matched = filterNames(allProxyNames, g.includeRegex, g.excludeRegex);
-      members = dedupe([
-        ...(g.fixed || []),
-        ...(matched.length > 0 ? matched : allProxyNames),
-        ...(g.fixedAfter || []),
-      ]);
-    } else if (g.includeAll) {
-      members = dedupe([
-        ...(g.fixed || []),
-        ...allProxyNames,
-        ...(g.fixedAfter || []),
-      ]);
-    } else {
-      members = dedupe([...(g.fixed || []), ...(g.fixedAfter || [])]);
     }
 
     return {
       name: g.name,
-      type: 'select',
-      proxies: members,
+      type: effectiveMihomoType,
+      proxies: finalProxies,
+      url: md.url,
+      interval: md.interval,
+      timeout: md.timeout,
+      'expected-status': md.expectedStatus,
+      lazy: md.lazy,
     };
   });
 

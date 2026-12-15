@@ -16,12 +16,14 @@ async function operator(input, targetPlatform, context) {
   const privateFile = args.privateFile || 'surge-private';
   const groupsOverrideFile = args.groupsOverride || 'groups-override';
 
+  const VALID_SURGE_TYPES = new Set(['select', 'smart', 'url-test', 'fallback', 'load-balance']);
+
   const files = Array.isArray(input?.$files) ? input.$files : [];
   if (files.length < 3) {
     throw new Error(`build-surge.js requires 3 input files, got ${files.length}`);
   }
 
-  let baseConf = String(files[0] || '');
+  const baseConf = String(files[0] || '');
   const groupSpec = JSON.parse(files[1]);
   const rulesText = String(files[2] || '').trim();
 
@@ -78,7 +80,7 @@ async function operator(input, targetPlatform, context) {
     return names.filter((n) => (!inc || inc.test(n)) && (!exc || !exc.test(n)));
   };
 
-  const dedupe = (arr) => [...new Set(arr.filter(Boolean))];
+  const dedupe = (arr) => [...new Set((arr || []).filter(Boolean))];
 
   const surgeDefaults = groupSpec.surgeDefaults || {
     url: 'http://cp.cloudflare.com/generate_204',
@@ -101,55 +103,97 @@ async function operator(input, targetPlatform, context) {
     }
   }
 
+  const buildSurgeParams = (surgeType, incAll) => {
+    const tail = `no-alert=0, hidden=0, include-all-proxies=${incAll}`;
+    if (surgeType === 'select') return tail;
+    const base = `url=${surgeDefaults.url}, interval=${surgeDefaults.interval}`;
+    if (surgeType === 'url-test') return `${base}, tolerance=100, ${tail}`;
+    if (surgeType === 'load-balance') return `${base}, persistent=true, ${tail}`;
+    return `${base}, ${tail}`;
+  };
+
+  const resolveFixedMembers = (g, effectiveSurgeType, ov) => {
+    if (effectiveSurgeType === 'smart') {
+      return { before: [], after: [] };
+    }
+    const defaultFixed = Array.isArray(g.fixed) ? g.fixed : [];
+    const defaultFixedAfter = Array.isArray(g.fixedAfter) ? g.fixedAfter : [];
+    const defaultAll = dedupe([...defaultFixed, ...defaultFixedAfter]);
+    const defaultDirect = defaultAll.includes('DIRECT');
+    const defaultReject = defaultAll.includes('REJECT');
+    const defaultSub = defaultAll.some((x) => x !== 'DIRECT' && x !== 'REJECT');
+
+    const incDirect = typeof ov?.includeDirect === 'boolean' ? ov.includeDirect : defaultDirect;
+    const incReject = typeof ov?.includeReject === 'boolean' ? ov.includeReject : defaultReject;
+    const incSub = typeof ov?.includeSubGroups === 'boolean' ? ov.includeSubGroups : defaultSub;
+
+    const keepItem = (item) => {
+      if (item === 'DIRECT') return incDirect;
+      if (item === 'REJECT') return incReject;
+      return incSub;
+    };
+    const before = defaultFixed.filter(keepItem);
+    const after = defaultFixedAfter.filter(keepItem);
+    if (incDirect && !defaultAll.includes('DIRECT')) after.push('DIRECT');
+    if (incReject && !defaultAll.includes('REJECT')) after.push('REJECT');
+    return { before, after };
+  };
+
   const groupLines = (groupSpec.groups || []).map((g) => {
-    const ov = groupOverrides[g.name];
-    if (ov && ov.mode) {
-      if (ov.mode === 'all') {
-        if (g.type === 'auto') {
-          const stype = g.surgeType || 'smart';
-          return `${g.name} = ${stype}, ${allProxyNames.join(', ')}, url=${surgeDefaults.url}, interval=${surgeDefaults.interval}, no-alert=0, hidden=0, include-all-proxies=0`;
-        }
-        const members = dedupe([...(g.fixed || []), ...(g.fixedAfter || [])]);
-        return `${g.name} = select, ${(members.length > 0 ? members : ['DIRECT']).join(', ')}, no-alert=0, hidden=0, include-all-proxies=1`;
-      }
-      if (ov.mode === 'fixed-only' && g.type === 'select') {
-        const members = dedupe([...(g.fixed || []), ...(g.fixedAfter || [])]);
-        return `${g.name} = select, ${(members.length > 0 ? members : ['DIRECT']).join(', ')}, no-alert=0, hidden=0, include-all-proxies=0`;
-      }
-      if (ov.mode === 'custom') {
-        const picked = (Array.isArray(ov.surgeNodes) ? ov.surgeNodes : []).filter((n) =>
-          allProxyNames.includes(n),
-        );
-        if (g.type === 'auto') {
-          const members = picked.length > 0 ? picked : allProxyNames;
-          const stype = g.surgeType || 'smart';
-          return `${g.name} = ${stype}, ${members.join(', ')}, url=${surgeDefaults.url}, interval=${surgeDefaults.interval}, no-alert=0, hidden=0, include-all-proxies=0`;
-        }
-        const members = dedupe([...(g.fixed || []), ...picked, ...(g.fixedAfter || [])]);
-        return `${g.name} = select, ${(members.length > 0 ? members : ['DIRECT']).join(', ')}, no-alert=0, hidden=0, include-all-proxies=0`;
-      }
+    const ov = groupOverrides[g.name] || null;
+    const defaultSurgeType = g.surgeType || (g.type === 'auto' ? 'smart' : 'select');
+    const effectiveSurgeType =
+      ov && VALID_SURGE_TYPES.has(ov.surgeType) ? ov.surgeType : defaultSurgeType;
+    const isSmart = effectiveSurgeType === 'smart';
+
+    const defaultMode = g.includeRegex
+      ? 'custom'
+      : g.type === 'auto' || g.includeAll
+        ? 'all'
+        : 'fixed-only';
+    let effectiveMode =
+      ov && ['all', 'custom', 'fixed-only'].includes(ov.mode) ? ov.mode : defaultMode;
+    if (isSmart && effectiveMode === 'fixed-only') {
+      effectiveMode = 'all';
     }
 
-    if (g.type === 'auto') {
+    const { before, after } = resolveFixedMembers(g, effectiveSurgeType, ov);
+
+    if (effectiveMode === 'all') {
+      const explicit = isSmart ? [] : dedupe([...before, ...after]);
+      const params = buildSurgeParams(effectiveSurgeType, 1);
+      return explicit.length > 0
+        ? `${g.name} = ${effectiveSurgeType}, ${explicit.join(', ')}, ${params}`
+        : `${g.name} = ${effectiveSurgeType}, ${params}`;
+    }
+
+    if (effectiveMode === 'fixed-only') {
+      const members = dedupe([...before, ...after]);
+      const finalMembers = members.length > 0 ? members : ['DIRECT'];
+      return `${g.name} = ${effectiveSurgeType}, ${finalMembers.join(', ')}, ${buildSurgeParams(effectiveSurgeType, 0)}`;
+    }
+
+    // effectiveMode === 'custom'
+    let picked;
+    if (ov && ov.mode === 'custom') {
+      picked = (Array.isArray(ov.surgeNodes) ? ov.surgeNodes : []).filter((n) =>
+        allProxyNames.includes(n),
+      );
+    } else if (g.includeRegex) {
       const matched = filterNames(allProxyNames, g.includeRegex, g.excludeRegex);
-      const members = matched.length > 0 ? matched : allProxyNames;
-      const stype = g.surgeType || 'smart';
-      return `${g.name} = ${stype}, ${members.join(', ')}, url=${surgeDefaults.url}, interval=${surgeDefaults.interval}, no-alert=0, hidden=0, include-all-proxies=0`;
+      picked = matched.length > 0 ? matched : allProxyNames;
+    } else {
+      picked = allProxyNames;
     }
 
-    if (g.includeRegex) {
-      const matched = filterNames(allProxyNames, g.includeRegex, g.excludeRegex);
-      const members = dedupe([
-        ...(g.fixed || []),
-        ...(matched.length > 0 ? matched : allProxyNames),
-        ...(g.fixedAfter || []),
-      ]);
-      return `${g.name} = select, ${members.join(', ')}, no-alert=0, hidden=0, include-all-proxies=0`;
+    if (isSmart) {
+      const finalNodes = picked.length > 0 ? picked : allProxyNames;
+      return `${g.name} = smart, ${finalNodes.join(', ')}, ${buildSurgeParams('smart', 0)}`;
     }
 
-    const members = dedupe([...(g.fixed || []), ...(g.fixedAfter || [])]);
-    const incAll = g.includeAll ? 1 : 0;
-    return `${g.name} = select, ${members.join(', ')}, no-alert=0, hidden=0, include-all-proxies=${incAll}`;
+    const members = dedupe([...before, ...picked, ...after]);
+    const finalMembers = members.length > 0 ? members : ['DIRECT'];
+    return `${g.name} = ${effectiveSurgeType}, ${finalMembers.join(', ')}, ${buildSurgeParams(effectiveSurgeType, 0)}`;
   });
 
   let output = baseConf
