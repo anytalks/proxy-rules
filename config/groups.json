@@ -22,8 +22,8 @@
       "type": "auto",
       "surgeType": "smart",
       "mihomoType": "url-test",
-      "includeRegex": "^(LG-SG-6|ZT-JP-6|ZT-HK-6|ZT-HK-HKCX|ZT-HK-IXTX|ZT-HK-IXALI|BW-US|DV-DE|新加坡LG|美国BWH|德国DV|IPV6-|IXTX-香港ZT$|IXTX2-香港ZT$|IXALI-香港ZT$)",
-      "excludeRegex": "(ZT-HK-JP-|香港ZT-日本ZT)"
+      "includeRegex": "^(LG-SG-6|ZT-JP-6|ZT-HK-6|ZT-HK-HKCX|ZT-HK-IXTX|ZT-HK-IXALI|BW-US|DV-DE)",
+      "excludeRegex": "ZT-HK-JP-"
     },
     {
       "name": "Telegram",
@@ -78,7 +78,7 @@
       "type": "auto",
       "surgeType": "smart",
       "mihomoType": "url-test",
-      "includeRegex": "^(DG-US|BW-US|DV-DE|美国DV|美国BWH|德国DV)$"
+      "includeRegex": "^(DG-US|BW-US|DV-DE)$"
     },
     {
       "name": "Speedtest",
@@ -95,7 +95,7 @@
     {
       "name": "Google",
       "type": "select",
-      "includeRegex": "^(ZT-JP($|-6)|ZT-HK-JP-IX(TX|ALI)|BW-US$|日本ZT$|IPV6-日本ZT$|IX(TX|ALI)-香港ZT-日本ZT$|美国BWH$)",
+      "includeRegex": "^(ZT-JP($|-6)|ZT-HK-JP-IX(TX|ALI)|BW-US$)",
       "fixedAfter": ["代理选择", "DIRECT", "REJECT"],
       "includeAll": false
     },
