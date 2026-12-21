@@ -220,6 +220,7 @@ DOMAIN-SUFFIX,nsfw.oceancloud.asia,EmbyTV
 DOMAIN-SUFFIX,emby.ucloudhost.top,EmbyTV
 DOMAIN-SUFFIX,zox.show,EmbyTV
 DOMAIN-SUFFIX,nebula-media.org,EmbyTV,extended-matching
+DOMAIN-SUFFIX,g6a2cl2qhjve6fatcapkbjer.xiaola.de,EmbyTV
 
 # > Personal Global Media (国外视频 -> self-global-media)
 DOMAIN-SUFFIX,tsutsu.cloud,国外视频
