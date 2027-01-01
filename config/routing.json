@@ -8,7 +8,7 @@
     "DOMAIN-SUFFIX,anytalks.net,DIRECT",
     "DOMAIN-SUFFIX,zstaticcdn.com,DIRECT",
     "DOMAIN-KEYWORD,anytalks,DIRECT",
-    "IP-CIDR,110.42.99.35/32,DIRECT,no-resolve",
+    "IP-CIDR,183.136.206.15/32,DIRECT,no-resolve",
     "IP-CIDR,113.207.49.205/32,DIRECT,no-resolve"
   ],
   "rulesets": [
